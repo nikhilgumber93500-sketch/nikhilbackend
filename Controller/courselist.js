@@ -4,7 +4,7 @@ const db = require('../database/db');
 const getcoursedata = async (req, res) => {
     try {
         let database = await db();
-        let collection = database.collection("courses");
+        let collection = database.collection("course");
 
         let result = await collection.find({}).toArray();
 
@@ -25,7 +25,7 @@ const getcoursedata = async (req, res) => {
 const insertcoursedata = async (req, res) => {
     try {
         let database = await db();
-        let collection = database.collection("courses");
+        let collection = database.collection("course");
 
         let result = await collection.insertOne(req.body);
 
@@ -54,7 +54,7 @@ const insertcoursedata = async (req, res) => {
 const updatecoursedata = async (req, res) => {
     try {
         let database = await db();
-        let collection = database.collection("courses");
+        let collection = database.collection("course");
 
         let result = await collection.updateOne(
             { id: Number(req.query.id) },
@@ -86,7 +86,7 @@ const updatecoursedata = async (req, res) => {
 const deletecoursedata = async (req, res) => {
     try {
         let database = await db();
-        let collection = database.collection("courses");
+        let collection = database.collection("course");
 
         let result = await collection.deleteOne({
             id: Number(req.params.id)
